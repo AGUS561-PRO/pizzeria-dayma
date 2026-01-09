@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arma tu Pizza | Dayma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 h-screen flex flex-col overflow-hidden">
+
+    <nav class="bg-[#006491] text-white p-3 shadow-md flex justify-between items-center z-50">
+        <a href="index.html" class="font-bold hover:bg-blue-800 px-3 py-1 rounded transition text-sm flex items-center gap-2">
+            <i class="fas fa-arrow-left"></i> MENÚ
+        </a>
+        <h1 class="font-black italic text-xl tracking-tighter">ARMA TU PIZZA</h1>
+        <div class="w-16"></div> 
+    </nav>
+
+    <div class="flex flex-col md:flex-row h-full overflow-hidden">
+        
+        <div class="w-full md:w-5/12 bg-blue-50 relative flex flex-col items-center justify-center p-4 border-r border-gray-300 shadow-inner">
+            
+            <div class="absolute top-4 flex gap-2 bg-white p-1 rounded-full shadow-md z-20">
+                <button onclick="setShape('round')" id="btn-round" class="px-6 py-2 rounded-full font-bold text-sm transition bg-[#006491] text-white shadow">REDONDA</button>
+                <button onclick="setShape('rect')" id="btn-rect" class="px-6 py-2 rounded-full font-bold text-sm transition text-gray-500 hover:bg-gray-100">RECTANGULAR</button>
+            </div>
+
+            <div id="pizza-container" class="pizza-visual-container shape-round">
+                <div class="pizza-crust"></div>
+                <div class="pizza-cheese"></div>
+                <div id="slice-lines" class="slice-lines-container"></div>
+                <div id="toppings-area" class="toppings-container"></div>
+            </div>
+
+            <div class="mt-8 text-center bg-white px-8 py-4 rounded-xl shadow-xl border-t-4 border-[#E31837] z-20 min-w-[200px]">
+                <p class="text-gray-500 text-xs font-bold uppercase tracking-widest mb-1" id="desc-text">Pizza Mediana</p>
+                <div class="text-4xl font-black text-[#E31837]" id="price-text">$245</div>
+                <p class="text-xs text-gray-400 mt-1" id="extra-info">Precio Base</p>
+            </div>
+        </div>
+
+        <div class="w-full md:w-7/12 bg-white overflow-y-auto p-4 md:p-8 pb-32">
+            
+            <div id="size-selector-container" class="mb-6 animate-fade-in">
+                <h3 class="font-black text-[#006491] text-sm mb-3 uppercase flex items-center gap-2">
+                    <span class="bg-[#006491] text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">1</span> Elige Tamaño
+                </h3>
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="setSize('Chica', 175, 6)" class="size-btn p-2 border-2 border-gray-200 rounded-lg hover:border-blue-400 transition text-center cursor-pointer">
+                        <div class="font-bold text-gray-700 text-xs">CHICA</div>
+                        <div class="text-[10px] text-gray-400">6 Reb</div>
+                    </button>
+                    <button onclick="setSize('Mediana', 245, 8)" class="size-btn p-2 border-2 border-[#006491] bg-blue-50 rounded-lg text-center ring-1 ring-blue-500 active-size cursor-pointer">
+                        <div class="font-bold text-[#006491] text-xs">MEDIANA</div>
+                        <div class="text-[10px] text-blue-400">8 Reb</div>
+                    </button>
+                    <button onclick="setSize('Grande', 280, 10)" class="size-btn p-2 border-2 border-gray-200 rounded-lg hover:border-blue-400 transition text-center cursor-pointer">
+                        <div class="font-bold text-gray-700 text-xs">GRANDE</div>
+                        <div class="text-[10px] text-gray-400">10 Reb</div>
+                    </button>
+                    <button onclick="setSize('Familiar', 310, 12)" class="size-btn p-2 border-2 border-gray-200 rounded-lg hover:border-blue-400 transition text-center cursor-pointer">
+                        <div class="font-bold text-gray-700 text-xs">FAMILIAR</div>
+                        <div class="text-[10px] text-gray-400">12 Reb</div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="rect-options-container" class="mb-6 hidden animate-fade-in">
+                <h3 class="font-black text-[#006491] text-sm mb-3 uppercase flex items-center gap-2">
+                    <span class="bg-[#006491] text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">1</span> Configuración Rectangular
+                </h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="setRectMode('half')" id="btn-rect-half" class="p-3 border-2 border-red-500 bg-red-50 rounded-lg text-center flex items-center justify-center gap-2 active-mode shadow-sm cursor-pointer">
+                        <i class="fas fa-columns text-xl"></i>
+                        <div class="text-left">
+                            <div class="font-bold text-gray-800 text-xs">2 SABORES</div>
+                            <div class="text-[10px] text-gray-500">Mitad y Mitad</div>
+                        </div>
+                    </button>
+                    <button onclick="setRectMode('quarter')" id="btn-rect-quarter" class="p-3 border-2 border-gray-200 rounded-lg text-center flex items-center justify-center gap-2 hover:bg-gray-50 transition cursor-pointer">
+                        <i class="fas fa-th-large text-xl"></i>
+                        <div class="text-left">
+                            <div class="font-bold text-gray-800 text-xs">4 SABORES</div>
+                            <div class="text-[10px] text-gray-500">Esquinas</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <div class="flex justify-between items-end mb-2">
+                    <h3 class="font-black text-[#006491] text-sm uppercase flex items-center gap-2">
+                        <span class="bg-[#006491] text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">2</span> Selecciona Área a Rellenar
+                    </h3>
+                    <button onclick="resetPizza()" class="text-red-500 text-xs font-bold hover:underline bg-red-50 px-2 py-1 rounded transition hover:bg-red-100">
+                        <i class="fas fa-trash"></i> Limpiar Pizza
+                    </button>
+                </div>
+                <div id="zone-buttons" class="flex flex-wrap gap-2">
+                    </div>
+                <p class="text-xs text-gray-400 mt-2 italic bg-blue-50 p-2 rounded border border-blue-100">
+                    <i class="fas fa-info-circle"></i> Primero toca el área (ej. Mitad Izq), luego elige la especialidad.
+                </p>
+            </div>
+
+            <div class="mb-20">
+                <h3 class="font-black text-[#006491] text-sm mb-3 uppercase flex items-center gap-2">
+                    <span class="bg-[#006491] text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">3</span> Elige Especialidad
+                </h3>
+                
+                <div id="flavors-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    </div>
+
+                <div class="mt-4 border-t pt-2">
+                    <p class="text-xs text-gray-500 font-bold mb-2">Resumen de tu Pizza:</p>
+                    <div id="recipe-list" class="flex flex-wrap gap-2 text-sm text-gray-400 italic">
+                        Solo Queso (Base)
+                    </div>
+                </div>
+            </div>
+
+            <div class="fixed bottom-0 right-0 w-full md:w-7/12 bg-white p-3 border-t shadow-[0_-5px_15px_rgba(0,0,0,0.1)] flex justify-between items-center z-50">
+                <div class="flex flex-col pl-4">
+                    <span class="text-gray-500 text-[10px] font-bold uppercase tracking-wide">Total a Pagar</span>
+                    <span class="text-3xl font-black text-[#E31837] leading-none" id="price-footer">$245</span>
+                </div>
+                <button onclick="finishOrder()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-bold shadow-lg transition transform hover:scale-105 flex items-center gap-2">
+                    <span>PEDIR</span> <i class="fab fa-whatsapp text-xl"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // === CONFIGURACIÓN DE SABORES ===
+        // Mapeo: Nombre -> Iconos visuales (mezcla)
+        const FLAVOR_CONFIG = {
+            'Peperoni': ['🔴'],
+            'Hawaiana': ['🍍', '🍖'],
+            'Hawaiana Especial': ['🍍', '🍖', '🥓'],
+            'Mexicana': ['🌶️', '🥩', '🥑'],
+            'Carnes Frías': ['🍖', '🌭', '🔴'],
+            'Pastor': ['🥩', '🍍'],
+            'Caprichosa': ['🔴', '🌭', '🧀'],
+            'Ranchera': ['🥓', '🌶️', '🥑'],
+            'Vegetariana': ['🍄', '🫑', '🌽', '🧅'],
+            'Combinada': ['🍖', '🍄', '🥓'],
+            'Boloñesa': ['🥩', '🥓'],
+            'Azteca': ['🍄', '🥓', '🌶️'],
+            'Delicarnes': ['🥩', '🥓', '🍖'],
+            'Oaxaqueña': ['🥩', '🌶️', '🥑'],
+            'Clásica': ['🍄', '🔴', '🌶️'],
+            'Tropical': ['🐟', '🍍', '🍄']
+        };
+
+        // ESTADO GLOBAL
+        let state = {
+            shape: 'round', // 'round' | 'rect'
+            rectMode: 'half', // 'half' | 'quarter'
+            size: 'Mediana',
+            slices: 8,
+            basePrice: 245,
+            currentZone: 'full', 
+            flavors: [] // [{name: 'Hawaiana', zone: 'left'}]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFlavorButtons();
+            renderZones();
+            updateVisuals();
+        });
+
+        // GENERAR BOTONES DE SABORES
+        function renderFlavorButtons() {
+            const container = document.getElementById('flavors-grid');
+            container.innerHTML = '';
+            
+            Object.keys(FLAVOR_CONFIG).forEach(flavorName => {
+                const btn = document.createElement('button');
+                btn.className = "border p-2 rounded hover:bg-blue-50 flex flex-col items-center justify-center transition hover:shadow-md hover:border-blue-200 text-center h-20";
+                btn.onclick = () => setFlavor(flavorName);
+                
+                // Iconos preview (máximo 3)
+                const icons = FLAVOR_CONFIG[flavorName].slice(0, 3).join(' ');
+                
+                btn.innerHTML = `
+                    <div class="text-lg mb-1">${icons}</div>
+                    <span class="text-[10px] font-bold leading-tight">${flavorName}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        // 1. CAMBIAR FORMA
+        function setShape(shape) {
+            state.shape = shape;
+            
+            // LIMPIEZA TOTAL
+            state.flavors = []; 
+            document.getElementById('toppings-area').innerHTML = ''; 
+            
+            const btnRound = document.getElementById('btn-round');
+            const btnRect = document.getElementById('btn-rect');
+            const sizeSelector = document.getElementById('size-selector-container');
+            const rectOptions = document.getElementById('rect-options-container');
+            const container = document.getElementById('pizza-container');
+
+            if (shape === 'rect') {
+                state.basePrice = 290;
+                state.size = 'Rectangular';
+                state.slices = 24;
+                state.rectMode = 'half'; 
+                
+                btnRect.className = "px-6 py-2 rounded-full font-bold text-sm transition bg-[#006491] text-white shadow";
+                btnRound.className = "px-6 py-2 rounded-full font-bold text-sm transition text-gray-500 hover:bg-gray-100";
+                
+                sizeSelector.style.display = 'none';
+                rectOptions.style.display = 'block'; 
+                container.classList.remove('shape-round');
+                container.classList.add('shape-rect');
+                
+                setRectMode('half'); 
+
+            } else {
+                state.basePrice = 245; 
+                state.size = 'Mediana';
+                state.slices = 8;
+                
+                btnRound.className = "px-6 py-2 rounded-full font-bold text-sm transition bg-[#006491] text-white shadow";
+                btnRect.className = "px-6 py-2 rounded-full font-bold text-sm transition text-gray-500 hover:bg-gray-100";
+
+                sizeSelector.style.display = 'block';
+                rectOptions.style.display = 'none'; 
+                container.classList.remove('shape-rect');
+                container.classList.add('shape-round');
+                
+                renderZones(); 
+                setSize('Mediana', 245, 8); 
+            }
+            updatePrice();
+        }
+
+        // 2. MODO RECTANGULAR
+        function setRectMode(mode) {
+            state.rectMode = mode;
+            state.flavors = []; 
+            document.getElementById('toppings-area').innerHTML = ''; 
+
+            const btnHalf = document.getElementById('btn-rect-half');
+            const btnQuarter = document.getElementById('btn-rect-quarter');
+
+            [btnHalf, btnQuarter].forEach(b => {
+                b.className = 'p-3 border-2 border-gray-200 rounded-lg text-center flex items-center justify-center gap-2 hover:bg-gray-50 transition cursor-pointer';
+            });
+
+            const activeClass = 'p-3 border-2 border-red-500 bg-red-50 rounded-lg text-center flex items-center justify-center gap-2 active-mode shadow-sm cursor-pointer';
+            if (mode === 'half') btnHalf.className = activeClass;
+            else btnQuarter.className = activeClass;
+
+            renderZones();
+            updateVisuals();
+            updatePrice();
+        }
+
+        // 3. TAMAÑO (REDONDA)
+        function setSize(sizeName, price, slices) {
+            state.size = sizeName;
+            state.basePrice = price;
+            state.slices = slices;
+            
+            const buttons = document.querySelectorAll('.size-btn');
+            buttons.forEach(btn => {
+                btn.className = 'size-btn p-2 border-2 border-gray-200 rounded-lg hover:border-blue-400 transition text-center cursor-pointer';
+                const title = btn.querySelector('div:first-child');
+                const sub = btn.querySelector('div:last-child');
+                if(title) { title.classList.remove('text-[#006491]'); title.classList.add('text-gray-700'); }
+                if(sub) { sub.classList.remove('text-blue-400'); sub.classList.add('text-gray-400'); }
+                
+                if (btn.innerText.toUpperCase().includes(sizeName.toUpperCase())) {
+                    btn.className = 'size-btn p-2 border-2 border-[#006491] bg-blue-50 rounded-lg text-center ring-1 ring-blue-500 cursor-pointer';
+                    if(title) { title.classList.remove('text-gray-700'); title.classList.add('text-[#006491]'); }
+                    if(sub) { sub.classList.remove('text-gray-400'); sub.classList.add('text-blue-400'); }
+                }
+            });
+
+            updateVisuals();
+            updatePrice();
+        }
+
+        // 4. RENDERIZAR ZONAS
+        function renderZones() {
+            const container = document.getElementById('zone-buttons');
+            container.innerHTML = '';
+            let zones = [];
+
+            if (state.shape === 'round') {
+                zones = [
+                    {id:'full', label:'Completa'},
+                    {id:'left', label:'Mitad Izq'},
+                    {id:'right', label:'Mitad Der'}
+                ];
+            } else {
+                if (state.rectMode === 'half') {
+                    zones = [{id:'left', label:'Mitad Izq'}, {id:'right', label:'Mitad Der'}];
+                } else {
+                    zones = [
+                        {id:'q1', label:'Esq. Sup Izq'}, {id:'q2', label:'Esq. Sup Der'},
+                        {id:'q3', label:'Esq. Inf Izq'}, {id:'q4', label:'Esq. Inf Der'}
+                    ];
+                }
+            }
+
+            state.currentZone = zones[0].id;
+
+            zones.forEach((z, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = z.label;
+                const isActive = index === 0;
+                btn.className = `px-3 py-2 text-xs font-bold rounded border transition ${isActive ? 'active-zone' : 'bg-white text-gray-600 hover:bg-gray-50'}`;
+                
+                btn.onclick = () => {
+                    Array.from(container.children).forEach(c => c.className = 'px-3 py-2 text-xs font-bold rounded border transition bg-white text-gray-600 hover:bg-gray-50');
+                    btn.className = 'px-3 py-2 text-xs font-bold rounded border transition active-zone';
+                    state.currentZone = z.id;
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // 5. ASIGNAR SABOR (LÓGICA PRINCIPAL)
+        function setFlavor(flavorName) {
+            // Eliminar sabor previo en la zona seleccionada (Reemplazo)
+            state.flavors = state.flavors.filter(f => f.zone !== state.currentZone);
+            
+            // Agregar nuevo sabor a la zona
+            state.flavors.push({ name: flavorName, zone: state.currentZone });
+
+            redrawFlavors();
+            updatePrice();
+        }
+
+        function redrawFlavors() {
+            const visualLayer = document.getElementById('toppings-area');
+            visualLayer.innerHTML = ''; 
+
+            state.flavors.forEach(f => {
+                // Obtener iconos de ese sabor
+                const iconsList = FLAVOR_CONFIG[f.name];
+                fillZoneWithIcons(iconsList, f.zone, visualLayer);
+            });
+        }
+
+        // ALGORITMO VISUAL (Mezcla de iconos)
+        function fillZoneWithIcons(icons, zone, container) {
+            let bounds = [5, 95, 5, 95]; 
+
+            // Definir límites según zona
+            if (state.shape === 'round') {
+                if(zone === 'left') bounds = [5, 48, 5, 95];
+                if(zone === 'right') bounds = [52, 95, 5, 95];
+            } else {
+                if(zone === 'left') bounds = [5, 48, 5, 95];
+                if(zone === 'right') bounds = [52, 95, 5, 95];
+                if(zone === 'q1') bounds = [5, 48, 5, 48];
+                if(zone === 'q2') bounds = [52, 95, 5, 48];
+                if(zone === 'q3') bounds = [5, 48, 52, 95];
+                if(zone === 'q4') bounds = [52, 95, 52, 95];
+            }
+
+            const step = 16; 
+            for (let x = bounds[0]; x < bounds[1]; x += step) {
+                for (let y = bounds[2]; y < bounds[3]; y += step) {
+                    const jitterX = (Math.random() - 0.5) * (step * 0.6);
+                    const jitterY = (Math.random() - 0.5) * (step * 0.6);
+                    let posX = x + (step/2) + jitterX;
+                    let posY = y + (step/2) + jitterY;
+
+                    if (state.shape === 'round') {
+                        const dx = posX - 50; const dy = posY - 50;
+                        if (Math.sqrt(dx*dx + dy*dy) > 42) continue; 
+                    }
+
+                    // Elegir icono aleatorio del sabor
+                    const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+
+                    const el = document.createElement('div');
+                    el.innerText = randomIcon;
+                    el.className = 'ingredient-icon';
+                    el.style.left = posX + '%';
+                    el.style.top = posY + '%';
+                    el.style.transform = `translate(-50%, -50%) rotate(${Math.random()*360}deg)`;
+                    container.appendChild(el);
+                }
+            }
+        }
+
+        // 6. ACTUALIZAR VISUALES (Líneas)
+        function updateVisuals() {
+            const linesContainer = document.getElementById('slice-lines');
+            linesContainer.innerHTML = '';
+
+            if (state.shape === 'round') {
+                const count = state.slices / 2; 
+                for(let i=0; i<count; i++) {
+                    const l = document.createElement('div');
+                    l.className = 'slice-line round';
+                    l.style.transform = `rotate(${(180/count)*i}deg)`;
+                    linesContainer.appendChild(l);
+                }
+                // Si hay sabores en mitades, dibujar línea
+                if (state.flavors.some(f => f.zone === 'left' || f.zone === 'right')) {
+                    const sep = document.createElement('div');
+                    sep.className = 'separator-line separator-v';
+                    linesContainer.appendChild(sep);
+                }
+            } else {
+                for(let i=1; i<4; i++) { 
+                    const l = document.createElement('div');
+                    l.className = 'slice-line rect-v';
+                    l.style.left = `${(100/4)*i}%`;
+                    linesContainer.appendChild(l);
+                }
+                for(let i=1; i<6; i++) { 
+                    const l = document.createElement('div');
+                    l.className = 'slice-line rect-h';
+                    l.style.top = `${(100/6)*i}%`;
+                    linesContainer.appendChild(l);
+                }
+                if (state.rectMode === 'half') {
+                    const sep = document.createElement('div');
+                    sep.className = 'separator-line separator-v';
+                    linesContainer.appendChild(sep);
+                } else {
+                    const sepV = document.createElement('div');
+                    sepV.className = 'separator-line separator-v';
+                    linesContainer.appendChild(sepV);
+                    const sepH = document.createElement('div');
+                    sepH.className = 'separator-line separator-h';
+                    linesContainer.appendChild(sepH);
+                }
+            }
+        }
+
+        // 7. PRECIO
+        function updatePrice() {
+            let total = state.basePrice;
+            const flavors = state.flavors; // Lista de sabores seleccionados
+            let extraText = "Precio Base";
+
+            if (flavors.length > 0) {
+                // REDONDA
+                if (state.shape === 'round') {
+                    // Si tiene más de 1 zona ocupada con sabores DIFERENTES o simplemente si es mitad y mitad
+                    // La regla dice "Pizzas Mitad y Mitad $10 mas".
+                    // Si el usuario eligió "Completa", flavors.length es 1 (zone='full').
+                    // Si eligió Left y Right, length es 2.
+                    if (flavors.length > 1) {
+                        total += 10;
+                        extraText = "+$10 (Mitad y Mitad)";
+                    }
+                } else {
+                    // RECTANGULAR
+                    // Regla: "Ahi aplica el aumento de 10 pesos por ingrediente" (por sabor extra)
+                    // Asumimos el primer sabor es base. Los siguientes cobran.
+                    if (flavors.length > 1) {
+                        const extra = (flavors.length - 1) * 10;
+                        total += extra;
+                        extraText = `+$${extra} (Especialidades Extra)`;
+                    }
+                }
+            }
+
+            document.getElementById('price-text').innerText = `$${total}`;
+            document.getElementById('price-footer').innerText = `$${total}`;
+            document.getElementById('desc-text').innerText = `${state.size} (${state.slices} Reb)`;
+            document.getElementById('extra-info').innerText = extraText;
+
+            const list = document.getElementById('recipe-list');
+            if(flavors.length === 0) list.innerText = "Solo Queso";
+            else {
+                list.innerHTML = flavors.map(f => 
+                    `<span class="bg-yellow-100 text-yellow-900 px-2 py-1 rounded text-xs font-bold mr-1 mb-1 inline-block border border-yellow-300 shadow-sm">${f.name} (${translateZone(f.zone)})</span>`
+                ).join('');
+            }
+        }
+
+        function resetPizza() {
+            state.flavors = [];
+            document.getElementById('toppings-area').innerHTML = '';
+            updateVisuals(); 
+            updatePrice();
+        }
+
+        function finishOrder() {
+            const summary = state.flavors.map(f => `${f.name} en ${translateZone(f.zone)}`);
+            
+            if (summary.length === 0) {
+                 if(!confirm("¿Deseas pedir la pizza solo con queso?")) return;
+            }
+
+            const text = `🍕 *PEDIDO PERSONALIZADO* \n` +
+                         `Tamaño: ${state.size}\n` +
+                         `Detalle: ${summary.join(', ') || 'Solo Queso'}\n` +
+                         `Total: ${document.getElementById('price-footer').innerText}`;
+            
+            window.open(`https://wa.me/525535433821?text=${encodeURIComponent(text)}`);
+        }
+
+        function translateZone(z) {
+            const map = {
+                'full': 'Completa', 'left': 'Mitad Izq', 'right': 'Mitad Der',
+                'q1': '1er Cuarto', 'q2': '2do Cuarto', 'q3': '3er Cuarto', 'q4': '4to Cuarto'
+            };
+            return map[z] || z;
+        }
+    </script>
+</body>
+</html>

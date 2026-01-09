@@ -1,0 +1,152 @@
+/* FUENTES Y COLORES */
+:root {
+    --dayma-blue: #006491;
+    --dayma-red: #E31837;
+    --dayma-yellow: #fff200;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* =========================================
+   1. ESTILOS DEL BUILDER (VISUALIZADOR)
+   ========================================= */
+
+.pizza-visual-container {
+    position: relative;
+    margin: 0 auto;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* MASA Y QUESO (BUILDER) */
+.pizza-crust {
+    position: absolute;
+    inset: 0;
+    background-color: #e6a86c;
+    border-radius: inherit;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.4);
+    z-index: 0;
+}
+
+.pizza-cheese {
+    position: absolute;
+    top: 12px; left: 12px; right: 12px; bottom: 12px;
+    background-color: #ffdb73;
+    background-image: radial-gradient(#ffd54f 20%, transparent 20%), radial-gradient(#fcb941 10%, transparent 10%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    border-radius: inherit;
+    z-index: 1;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* CORTES Y LÍNEAS */
+.slice-lines-container {
+    position: absolute;
+    inset: 12px;
+    border-radius: inherit;
+    z-index: 10;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.slice-line {
+    position: absolute;
+    background-color: rgba(100, 50, 10, 0.1);
+    border: 1px dashed rgba(100, 50, 10, 0.2);
+    transform-origin: center;
+}
+
+.separator-line {
+    position: absolute;
+    background-color: rgba(90, 40, 10, 0.7);
+    z-index: 15;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.6); 
+}
+.separator-v { top: 0; bottom: 0; left: 50%; width: 4px; transform: translateX(-50%); }
+.separator-h { left: 0; right: 0; top: 50%; height: 4px; transform: translateY(-50%); }
+
+.slice-line.round { top: -50%; bottom: -50%; left: 50%; width: 0; border-left: 2px dashed rgba(80, 40, 0, 0.3); }
+.slice-line.rect-v { top: 0; bottom: 0; width: 0; border-left: 1px dashed rgba(80, 40, 0, 0.2); }
+.slice-line.rect-h { left: 0; right: 0; height: 0; border-top: 1px dashed rgba(80, 40, 0, 0.2); }
+
+/* INGREDIENTES */
+.toppings-container {
+    position: absolute;
+    inset: 15px;
+    z-index: 5;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ingredient-icon {
+    position: absolute;
+    font-size: 26px;
+    filter: drop-shadow(2px 2px 1px rgba(0,0,0,0.2));
+    transform: translate(-50%, -50%);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* ESTADOS */
+.shape-round { width: 320px; height: 320px; border-radius: 50%; }
+.shape-rect { width: 100%; max-width: 500px; height: 300px; border-radius: 12px; }
+
+/* UTILS */
+.active-zone { background-color: #006491 !important; color: white !important; border-color: #006491 !important; }
+.active-mode { background-color: #E31837 !important; color: white !important; border-color: #E31837 !important; }
+
+/* SCROLLBAR */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* MENU BUTTONS */
+.cat-btn {
+    padding: 8px 0; margin: 0 5px;
+    font-size: 0.85rem; letter-spacing: 0.05em;
+    color: #a8cce0; transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+.cat-btn:hover { color: white; background: none; }
+.cat-btn.active { color: #fff; border-bottom-color: #E31837; background: none; }
+.cat-btn i { opacity: 0.7; }
+.cat-btn.active i { opacity: 1; color: #E31837; }
+
+/* MAPA */
+.leaflet-popup-content-wrapper { border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.leaflet-popup-content b { color: #E31837; font-size: 1.1em; }
+
+@keyframes width { from { width: 0; } to { width: 100%; } }
+.animate-slide-in-right { animation: slideInRight 0.3s ease-out forwards; }
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+/* =========================================
+   2. FIX VISTA PREVIA INDEX (ESTO FALTABA)
+   ========================================= */
+.pizza-preview {
+    width: 240px;
+    height: 240px;
+    background-color: #ffdb73; /* Color Queso */
+    border-radius: 50%;
+    border: 6px solid #e6a86c; /* Orilla */
+    position: relative;
+    margin: 0 auto;
+    overflow: hidden;
+    /* Textura */
+    background-image: radial-gradient(#ffd54f 20%, transparent 20%), radial-gradient(#fcb941 10%, transparent 10%);
+    background-size: 30px 30px;
+}
+
+#slice-visual-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+}
